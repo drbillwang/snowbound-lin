@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e1115">
+<title>林教头风雪山神庙</title>
+<meta name="description" content="大雪压塌了草厅，草料场却起了火。提枪出庙，在四场交锋里走完林冲的这一夜。">
+<meta property="og:title" content="林教头风雪山神庙">
+<meta property="og:description" content="取材自《水浒传》的第三人称 3D 动作短篇。打开浏览器即可游玩。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drbillwang.github.io/snowbound-lin/">
+<meta property="og:image" content="https://drbillwang.github.io/snowbound-lin/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/cover.jpg">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-screen="title">
+ <canvas id="scene" aria-label="山神庙前的雪夜"></canvas>
+ <div id="grade"></div>
+ <section id="title">
+  <div id="cover" role="img" aria-label="林教头风雪山神庙"></div>
+  <div id="menu" class="choices"><span>风雪将至，正在载入…</span><noscript>请启用 JavaScript 游玩。</noscript></div>
+  <div id="titleHelp" class="keyhelp"><kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>确认</div>
+ </section>
+ <section id="story" hidden>
+   <div id="plate"></div><div class="shade"></div>
+   <button id="skip">跳过 <kbd>Esc</kbd></button>
+   <div id="speech">
+    <div class="chapter" id="chapter"></div><h3 id="speaker"></h3>
+    <div id="words"></div>
+    <div id="next"><span>继续</span><b></b></div>
+   </div>
+ </section>
+ <canvas id="storm"></canvas>
+ <div id="fightHUD" hidden>
+  <div id="health">
+    <div id="badge"><span>忍</span></div>
+    <div id="heroName">林 冲 <span>禁军教头</span></div>
+    <div class="bar hp"><i></i><b></b></div><div class="bar breath"><b></b></div>
+    <div id="wine"><svg viewBox="0 0 40 50"><path fill="currentColor" d="M16 3h8l-1 5c8 4 6 11 3 14 18 15 3 25-6 25S-3 37 14 22c-4-5-3-11 3-14z"/><path fill="none" stroke="#241f19" stroke-width="3" d="M12 21l17 3m-18 0 17-4M15 7h10"/></svg><strong>3</strong><span>冷酒</span><kbd>Q</kbd></div>
+  </div>
+  <div id="target"><b></b></div><div id="warn"></div>
+  <div id="callout"><span></span><b></b></div>
+  <div id="subtitle"></div>
+  <div id="prompt"></div>
+  <div id="boss">
+   <div id="ename"></div>
+   <div class="bar enemyhp"><i></i><b></b></div>
+   <div class="bar poise"><b></b></div>
+  </div>
+  <div id="guide" class="keyhelp"><kbd>WASD</kbd>移动 <kbd>J</kbd>刺 <kbd>K</kbd>劈 <kbd>L</kbd>格挡 <kbd>空格</kbd>闪避 <kbd>E</kbd>追击 <kbd>Tab</kbd>锁定</div>
+  <div id="riteHint"></div>
+ </div>
+ <div id="damage"></div><div id="flash"></div>
+ <div id="tools">
+  <button aria-label="声音" id="sound" title="声音 M"><svg viewBox="0 0 32 32"><path d="M4 12h5l7-6v20l-7-6H4z"/><path class="on" d="M20 11q5 5 0 10m4-14q9 9 0 18"/><path class="off" d="m21 12 8 8m0-8-8 8"/></svg></button>
+  <button aria-label="全屏" id="fs" title="全屏 F"><svg viewBox="0 0 32 32"><path d="M5 13V6h8m6 0h8v7m0 6v7h-8m-6 0H5v-7"/></svg></button>
+  <button aria-label="暂停" id="pause" title="暂停 Esc" hidden><svg viewBox="0 0 32 32"><path d="M12 7v18m8-18v18" stroke-width="4"/></svg></button>
+ </div>
+ <section id="overlay" hidden><div id="panel">
+  <h1></h1><div id="bodycopy"></div>
+  <div id="options" class="choices"></div>
+ </div></section>
+ <div id="transition"></div>
+ <div id="wait" hidden>风 雪 将 至 …</div>
+ <section id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-code="KeyQ">酒</button><button data-code="KeyE">决</button><button data-code="KeyL">架</button>
+  <button data-code="Space">闪</button><button data-code="KeyK">劈</button><button data-code="KeyJ">刺</button>
+ </section>
+</main>
+<script src="game.js" onerror="document.getElementById('menu').textContent='载入失败，请刷新页面重试。'"></script>
+</body></html>
